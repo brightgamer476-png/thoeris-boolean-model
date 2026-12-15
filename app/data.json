@@ -1,0 +1,2169 @@
+{
+ "meta": {
+  "seed": 20261207,
+  "n_environments": 64,
+  "n_internal_states": 8192,
+  "n_perturbation_cases": 43264,
+  "architectures": [
+   "parallel_OR",
+   "hierarchical_AND"
+  ],
+  "n_preprint_2026": 4
+ },
+ "nodes": [
+  {
+   "id": "phage_infection",
+   "name": "Phage infection",
+   "layer": "input",
+   "meaning": "A lytic phage has injected its genome into this cell.",
+   "input": true,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "capsid_epitope_B1",
+   "name": "Capsid variant recognised by sensor paralog 1",
+   "layer": "input",
+   "meaning": "The infecting phage carries a major head protein (capsid) epitope that the first ThsB paralog can recognise.",
+   "input": true,
+   "sources": [
+    "10.1038/s41564-025-02150-0",
+    "PMC11312562"
+   ]
+  },
+  {
+   "id": "capsid_epitope_B2",
+   "name": "Capsid variant recognised by sensor paralog 2",
+   "layer": "input",
+   "meaning": "The infecting phage carries an epitope recognised by the second ThsB paralog instead of, or as well as, the first.",
+   "input": true,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "tad_sensor_blocker",
+   "name": "Phage ThsB-binding inhibitor present (Tad3-Tad6)",
+   "layer": "input",
+   "meaning": "The phage encodes a protein that binds the ThsB TIR domain directly and blocks signal synthesis.",
+   "input": true,
+   "sources": [
+    "10.1016/j.cell.2024.12.035"
+   ]
+  },
+  {
+   "id": "signal_sponge",
+   "name": "Phage signal-sequestering sponge present (Tad1/Tad2/RyR sponges)",
+   "layer": "input",
+   "meaning": "The phage encodes a protein that binds and sequesters gcADPR before it reaches ThsA.",
+   "input": true,
+   "sources": [
+    "10.1038/s41586-022-05375-9",
+    "10.1101/2023.05.01.538930",
+    "10.64898/2026.05.28.727677"
+   ]
+  },
+  {
+   "id": "signal_glycosidase",
+   "name": "Phage signal-cleaving glycosidase present (RyDEP-type)",
+   "layer": "input",
+   "meaning": "The phage encodes an enzyme that cleaves the ribose-ribose bond of the cADPR signal, destroying it in transit.",
+   "input": true,
+   "sources": [
+    "10.64898/2026.05.28.727677",
+    "PMC13232231"
+   ]
+  },
+  {
+   "id": "ThsB1_active",
+   "name": "ThsB paralog 1 active",
+   "layer": "sensor",
+   "meaning": "First TIR-domain sensor engaged by a recognised phage capsid and competent to contribute to signal synthesis.",
+   "input": false,
+   "sources": [
+    "10.1038/s41564-025-02150-0",
+    "PMC11312562"
+   ]
+  },
+  {
+   "id": "ThsB2_active",
+   "name": "ThsB paralog 2 active",
+   "layer": "sensor",
+   "meaning": "Second TIR-domain sensor of the same locus, with its own phage specificity, feeding the same effector.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "signal_synthesised",
+   "name": "gcADPR signal synthesised",
+   "layer": "signal",
+   "meaning": "An activated ThsB TIR domain has converted NAD+ into the 1''-3' gcADPR signalling molecule.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41586-022-05375-9"
+   ]
+  },
+  {
+   "id": "signal_available",
+   "name": "Signal available to ThsA",
+   "layer": "signal",
+   "meaning": "Signal is present and neither sequestered by a sponge nor cleaved by a glycosidase, so it can reach the effector.",
+   "input": false,
+   "sources": [
+    "10.1038/s41586-022-05375-9",
+    "10.64898/2026.05.28.727677"
+   ]
+  },
+  {
+   "id": "signal_above_threshold",
+   "name": "Signal above activation threshold",
+   "layer": "signal",
+   "meaning": "Available signal concentration has crossed the level needed to drive cooperative ThsA assembly.",
+   "input": false,
+   "sources": [
+    "10.1038/s41586-024-07092-x"
+   ]
+  },
+  {
+   "id": "ThsA_SLOG_occupied",
+   "name": "ThsA SLOG domain ligand-occupied",
+   "layer": "effector",
+   "meaning": "gcADPR is bound in the SLOG (STALD) domain pocket of the ThsA effector.",
+   "input": false,
+   "sources": [
+    "10.1038/s41586-024-07092-x",
+    "10.64898/2026.03.01.708072"
+   ]
+  },
+  {
+   "id": "ThsA_filament",
+   "name": "ThsA filament assembled",
+   "layer": "effector",
+   "meaning": "Ligand-bound ThsA tetramers have polymerised into the helical filament whose core is formed by the SIR2 domains.",
+   "input": false,
+   "sources": [
+    "10.1038/s41586-024-07092-x",
+    "10.64898/2026.03.01.708072"
+   ]
+  },
+  {
+   "id": "ThsA_NADase_active",
+   "name": "ThsA SIR2 NADase catalytically active",
+   "layer": "effector",
+   "meaning": "The SIR2 domain is in its active conformation and degrading cellular NAD+.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "NAD_sufficient",
+   "name": "NAD+ sufficient",
+   "layer": "metabolic",
+   "meaning": "Cellular NAD+ remains at or near its uninfected level.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "NAD_depleted",
+   "name": "NAD+ depleted",
+   "layer": "metabolic",
+   "meaning": "Cellular NAD+ has been substantially degraded, with a matching rise in ADP-ribose.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "NAD_past_no_return",
+   "name": "NAD+ past the point of no return",
+   "layer": "metabolic",
+   "meaning": "Depletion has persisted long enough that the cell cannot recover even if NAD+ synthesis resumed.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "abort_succeeds",
+   "name": "Abortive infection succeeds",
+   "layer": "output",
+   "meaning": "The cell is arrested or dead from NAD+ loss before the phage can complete its cycle.",
+   "input": false,
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41564-025-02150-0"
+   ]
+  },
+  {
+   "id": "phage_replicates",
+   "name": "Phage replicates",
+   "layer": "output",
+   "meaning": "The phage completes replication and spreads from this cell.",
+   "input": false,
+   "sources": [
+    "10.1038/s41467-026-74301-8",
+    "10.64898/2026.04.28.721336"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "E01",
+   "source": "phage_infection",
+   "target": "ThsB1_active",
+   "sign": "activating",
+   "mechanism": "Phage infection presents the structural trigger that engages the ThsB TIR sensor.",
+   "confidence": "high",
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "E02",
+   "source": "capsid_epitope_B1",
+   "target": "ThsB1_active",
+   "sign": "activating",
+   "mechanism": "ThsB1 binds the phage major head protein, so sensing depends on the capsid allele.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41564-025-02150-0",
+    "PMC11312562"
+   ]
+  },
+  {
+   "id": "E03",
+   "source": "capsid_epitope_B2",
+   "target": "ThsB2_active",
+   "sign": "activating",
+   "mechanism": "A second ThsB paralog of the same locus is engaged by a different set of phages.",
+   "confidence": "medium",
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "E04",
+   "source": "ThsB1_active",
+   "target": "signal_synthesised",
+   "sign": "activating",
+   "mechanism": "An engaged TIR domain converts NAD+ into the gcADPR signalling molecule.",
+   "confidence": "high",
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41586-022-05375-9"
+   ]
+  },
+  {
+   "id": "E05",
+   "source": "ThsB2_active",
+   "target": "signal_synthesised",
+   "sign": "activating",
+   "mechanism": "The second paralog feeds the same shared signal pool as the first.",
+   "confidence": "medium",
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "E06",
+   "source": "tad_sensor_blocker",
+   "target": "signal_synthesised",
+   "sign": "inhibiting",
+   "mechanism": "Phage Tad3-Tad6 proteins bind the ThsB TIR active site and prevent signal production.",
+   "confidence": "high",
+   "sources": [
+    "10.1016/j.cell.2024.12.035"
+   ]
+  },
+  {
+   "id": "E07",
+   "source": "signal_synthesised",
+   "target": "signal_available",
+   "sign": "activating",
+   "mechanism": "Synthesised signal is available to the effector unless intercepted.",
+   "confidence": "low",
+   "sources": [
+    "nan"
+   ]
+  },
+  {
+   "id": "E08",
+   "source": "signal_sponge",
+   "target": "signal_available",
+   "sign": "inhibiting",
+   "mechanism": "Phage sponge proteins bind and sequester the signal before it reaches ThsA.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41586-022-05375-9",
+    "10.1101/2023.05.01.538930",
+    "10.64898/2026.05.28.727677"
+   ]
+  },
+  {
+   "id": "E09",
+   "source": "signal_glycosidase",
+   "target": "signal_available",
+   "sign": "inhibiting",
+   "mechanism": "A phage glycosidase cleaves the ribose-ribose bond of the signal, destroying it rather than holding it.",
+   "confidence": "medium",
+   "sources": [
+    "10.64898/2026.05.28.727677",
+    "PMC13232231"
+   ]
+  },
+  {
+   "id": "E10",
+   "source": "signal_available",
+   "target": "signal_above_threshold",
+   "sign": "activating",
+   "mechanism": "Effector activation requires available signal to cross a narrow concentration threshold.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41586-024-07092-x"
+   ]
+  },
+  {
+   "id": "E11",
+   "source": "signal_above_threshold",
+   "target": "ThsA_SLOG_occupied",
+   "sign": "activating",
+   "mechanism": "Signal binds the SLOG domain pocket of the effector.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41586-024-07092-x",
+    "10.64898/2026.03.01.708072"
+   ]
+  },
+  {
+   "id": "E12",
+   "source": "ThsA_SLOG_occupied",
+   "target": "ThsA_filament",
+   "sign": "activating",
+   "mechanism": "Ligand binding drives polymerisation of effector tetramers into a helical filament.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41586-024-07092-x",
+    "10.64898/2026.03.01.708072"
+   ]
+  },
+  {
+   "id": "E13",
+   "source": "ThsA_filament",
+   "target": "ThsA_NADase_active",
+   "sign": "activating",
+   "mechanism": "Filament assembly repositions the loop occluding the NAD+ site and stabilises the active SIR2 conformation.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41586-024-07092-x",
+    "10.64898/2026.03.01.708072"
+   ]
+  },
+  {
+   "id": "E14",
+   "source": "ThsA_NADase_active",
+   "target": "NAD_sufficient",
+   "sign": "inhibiting",
+   "mechanism": "Active NADase degrades cellular NAD+, so sufficiency is lost.",
+   "confidence": "high",
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41564-025-02150-0"
+   ]
+  },
+  {
+   "id": "E15",
+   "source": "ThsA_NADase_active",
+   "target": "NAD_depleted",
+   "sign": "activating",
+   "mechanism": "Active NADase drives the cell into the depleted NAD+ state.",
+   "confidence": "high",
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41564-025-02150-0"
+   ]
+  },
+  {
+   "id": "E16",
+   "source": "NAD_depleted",
+   "target": "NAD_past_no_return",
+   "sign": "activating",
+   "mechanism": "Sustained depletion carries the cell past the point where recovery is possible.",
+   "confidence": "low",
+   "sources": [
+    "10.1101/2021.01.06.425286"
+   ]
+  },
+  {
+   "id": "E17",
+   "source": "NAD_past_no_return",
+   "target": "abort_succeeds",
+   "sign": "activating",
+   "mechanism": "Irreversible NAD+ loss arrests or kills the cell, aborting the infection.",
+   "confidence": "high",
+   "sources": [
+    "10.1101/2021.01.06.425286",
+    "10.1038/s41564-025-02150-0"
+   ]
+  },
+  {
+   "id": "E18",
+   "source": "abort_succeeds",
+   "target": "phage_replicates",
+   "sign": "inhibiting",
+   "mechanism": "A completed abort prevents the phage from completing its cycle in this cell.",
+   "confidence": "high",
+   "sources": [
+    "10.1038/s41467-026-74301-8",
+    "10.64898/2026.04.28.721336"
+   ]
+  },
+  {
+   "id": "E19",
+   "source": "phage_infection",
+   "target": "phage_replicates",
+   "sign": "activating",
+   "mechanism": "An infecting phage replicates unless a completed abort stops it.",
+   "confidence": "low",
+   "sources": [
+    "nan"
+   ]
+  }
+ ],
+ "environments": {
+  "parallel_OR": {
+   "0": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "none(uninfected)"
+   },
+   "1": {
+    "abort": false,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection"
+   },
+   "2": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B1"
+   },
+   "3": {
+    "abort": true,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B1"
+   },
+   "4": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B2"
+   },
+   "5": {
+    "abort": true,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B2"
+   },
+   "6": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B1+capsid_epitope_B2"
+   },
+   "7": {
+    "abort": true,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2"
+   },
+   "8": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "tad_sensor_blocker"
+   },
+   "9": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+tad_sensor_blocker"
+   },
+   "10": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B1+tad_sensor_blocker"
+   },
+   "11": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker"
+   },
+   "12": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "13": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "14": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "15": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "16": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "signal_sponge"
+   },
+   "17": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+signal_sponge"
+   },
+   "18": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B1+signal_sponge"
+   },
+   "19": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B1+signal_sponge"
+   },
+   "20": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B2+signal_sponge"
+   },
+   "21": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B2+signal_sponge"
+   },
+   "22": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_sponge"
+   },
+   "23": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_sponge"
+   },
+   "24": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "tad_sensor_blocker+signal_sponge"
+   },
+   "25": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+tad_sensor_blocker+signal_sponge"
+   },
+   "26": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_sponge"
+   },
+   "27": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_sponge"
+   },
+   "28": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "29": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "30": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "31": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "32": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "signal_glycosidase"
+   },
+   "33": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+signal_glycosidase"
+   },
+   "34": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B1+signal_glycosidase"
+   },
+   "35": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+signal_glycosidase"
+   },
+   "36": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B2+signal_glycosidase"
+   },
+   "37": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+signal_glycosidase"
+   },
+   "38": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_glycosidase"
+   },
+   "39": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_glycosidase"
+   },
+   "40": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "tad_sensor_blocker+signal_glycosidase"
+   },
+   "41": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+tad_sensor_blocker+signal_glycosidase"
+   },
+   "42": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_glycosidase"
+   },
+   "43": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_glycosidase"
+   },
+   "44": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "45": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "46": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "47": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "48": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "signal_sponge+signal_glycosidase"
+   },
+   "49": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+signal_sponge+signal_glycosidase"
+   },
+   "50": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B1+signal_sponge+signal_glycosidase"
+   },
+   "51": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+signal_sponge+signal_glycosidase"
+   },
+   "52": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "53": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "54": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "55": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "56": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "57": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "58": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "59": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "60": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "61": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "62": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "63": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   }
+  },
+  "hierarchical_AND": {
+   "0": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "none(uninfected)"
+   },
+   "1": {
+    "abort": false,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection"
+   },
+   "2": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B1"
+   },
+   "3": {
+    "abort": true,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B1"
+   },
+   "4": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B2"
+   },
+   "5": {
+    "abort": false,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B2"
+   },
+   "6": {
+    "abort": false,
+    "infected": false,
+    "arms": "none",
+    "label": "capsid_epitope_B1+capsid_epitope_B2"
+   },
+   "7": {
+    "abort": true,
+    "infected": true,
+    "arms": "none",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2"
+   },
+   "8": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "tad_sensor_blocker"
+   },
+   "9": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+tad_sensor_blocker"
+   },
+   "10": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B1+tad_sensor_blocker"
+   },
+   "11": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker"
+   },
+   "12": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "13": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "14": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "15": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker"
+   },
+   "16": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "signal_sponge"
+   },
+   "17": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+signal_sponge"
+   },
+   "18": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B1+signal_sponge"
+   },
+   "19": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B1+signal_sponge"
+   },
+   "20": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B2+signal_sponge"
+   },
+   "21": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B2+signal_sponge"
+   },
+   "22": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_sponge"
+   },
+   "23": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_sponge"
+   },
+   "24": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "tad_sensor_blocker+signal_sponge"
+   },
+   "25": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+tad_sensor_blocker+signal_sponge"
+   },
+   "26": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_sponge"
+   },
+   "27": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_sponge"
+   },
+   "28": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "29": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "30": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "31": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge"
+   },
+   "32": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "signal_glycosidase"
+   },
+   "33": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+signal_glycosidase"
+   },
+   "34": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B1+signal_glycosidase"
+   },
+   "35": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+signal_glycosidase"
+   },
+   "36": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B2+signal_glycosidase"
+   },
+   "37": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+signal_glycosidase"
+   },
+   "38": {
+    "abort": false,
+    "infected": false,
+    "arms": "glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_glycosidase"
+   },
+   "39": {
+    "abort": false,
+    "infected": true,
+    "arms": "glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_glycosidase"
+   },
+   "40": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "tad_sensor_blocker+signal_glycosidase"
+   },
+   "41": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+tad_sensor_blocker+signal_glycosidase"
+   },
+   "42": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_glycosidase"
+   },
+   "43": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_glycosidase"
+   },
+   "44": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "45": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "46": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "47": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_glycosidase"
+   },
+   "48": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "signal_sponge+signal_glycosidase"
+   },
+   "49": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+signal_sponge+signal_glycosidase"
+   },
+   "50": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B1+signal_sponge+signal_glycosidase"
+   },
+   "51": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+signal_sponge+signal_glycosidase"
+   },
+   "52": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "53": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "54": {
+    "abort": false,
+    "infected": false,
+    "arms": "sponge|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "55": {
+    "abort": false,
+    "infected": true,
+    "arms": "sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+signal_sponge+signal_glycosidase"
+   },
+   "56": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "57": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "58": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B1+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "59": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "60": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "61": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "62": {
+    "abort": false,
+    "infected": false,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   },
+   "63": {
+    "abort": false,
+    "infected": true,
+    "arms": "sensor_blocker|sponge|glycosidase",
+    "label": "phage_infection+capsid_epitope_B1+capsid_epitope_B2+tad_sensor_blocker+signal_sponge+signal_glycosidase"
+   }
+  }
+ },
+ "perturbations": {
+  "parallel_OR": [
+   {
+    "perturbation": "NAD_past_no_return=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_NADase_active=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_SLOG_occupied=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_filament=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "abort_succeeds=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_above_threshold=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_available=ON",
+    "flips": 29,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_synthesised=ON",
+    "flips": 5,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "sensor_blocker"
+   },
+   {
+    "perturbation": "ThsB1_active=ON",
+    "flips": 1,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB2_active=ON",
+    "flips": 1,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_depleted=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_depleted=ON",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_past_no_return=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_sufficient=OFF",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_sufficient=ON",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_NADase_active=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_SLOG_occupied=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_filament=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB1_active=OFF",
+    "flips": 0,
+    "reverse_flips": 1,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB2_active=OFF",
+    "flips": 0,
+    "reverse_flips": 1,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "abort_succeeds=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "phage_replicates=OFF",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "phage_replicates=ON",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_above_threshold=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_available=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_synthesised=OFF",
+    "flips": 0,
+    "reverse_flips": 3,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   }
+  ],
+  "hierarchical_AND": [
+   {
+    "perturbation": "NAD_past_no_return=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_NADase_active=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_SLOG_occupied=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "ThsA_filament=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "abort_succeeds=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_above_threshold=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_available=ON",
+    "flips": 30,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": true,
+    "glycosidase": true,
+    "specificity": "sensor_blocker|sponge|glycosidase"
+   },
+   {
+    "perturbation": "signal_synthesised=ON",
+    "flips": 6,
+    "reverse_flips": 0,
+    "sensor_blocker": true,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "sensor_blocker"
+   },
+   {
+    "perturbation": "ThsB1_active=ON",
+    "flips": 2,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_depleted=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_depleted=ON",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_past_no_return=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_sufficient=OFF",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "NAD_sufficient=ON",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_NADase_active=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_SLOG_occupied=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsA_filament=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB1_active=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB2_active=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "ThsB2_active=ON",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "abort_succeeds=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "phage_replicates=OFF",
+    "flips": 0,
+    "reverse_flips": 0,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "phage_replicates=ON",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_above_threshold=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_available=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   },
+   {
+    "perturbation": "signal_synthesised=OFF",
+    "flips": 0,
+    "reverse_flips": 2,
+    "sensor_blocker": false,
+    "sponge": false,
+    "glycosidase": false,
+    "specificity": "none"
+   }
+  ]
+ },
+ "doubles": {
+  "parallel_OR": {
+   "n": 312,
+   "flipping": 125,
+   "max_flips": 29,
+   "max_single": 29,
+   "arm_specific_doubles": 7,
+   "containing_signal_synthesised_on": 7
+  },
+  "hierarchical_AND": {
+   "n": 312,
+   "flipping": 120,
+   "max_flips": 30,
+   "max_single": 30,
+   "arm_specific_doubles": 7,
+   "containing_signal_synthesised_on": 7
+  }
+ },
+ "validation": [
+  {
+   "architecture": "parallel_OR",
+   "observation": "Thoeris-carrying cells deplete NAD+ after phage infection",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, phage SPO1",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "NAD+ completely depleted by 60 min post-infection (MOI 5); culture collapse at 70-80 min",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Cells LACKING Thoeris do not deplete NAD+ on infection",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. subtilis BEST7003 without Thoeris, phage SPO1",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "no NAD+ depletion; phage lyses the culture (~120 min)",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Uninfected Thoeris-carrying cells do not deplete NAD+",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, uninfected",
+   "predicted": "no_infection_or_stalled (NAD L0_sufficient)",
+   "observed": "no NAD+ depletion",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "ThsA NADase catalytic mutant abolishes BOTH defence and NAD+ depletion",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 ThsA N112A in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "defence abolished and NAD+ depletion abrogated",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "ThsA filament assembly is REQUIRED for NADase activity and for defence",
+   "source": "10.1038/s41586-024-07092-x",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 ThsA helical-interface mutants, B. subtilis",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "interface mutants impaired oligomerisation and NADase activation and abolished defence in cells",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Sponge proteins that sequester the signal inhibit Type I Thoeris",
+   "source": "10.1038/s41586-022-05375-9",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "signal absent from lysates when sponge co-expressed; Thoeris defence overcome",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Phage proteins binding the ThsB sensor block signal production and defeat defence",
+   "source": "10.1016/j.cell.2024.12.035",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, SBSphiJ",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "tad3 knocked into SBSphiJ made the phage fully resistant to Thoeris",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Signal-cleaving glycosidase inactivates Type I Thoeris defence",
+   "source": "10.64898/2026.05.28.727677",
+   "read_in_full": "yes (PMC)",
+   "organism": "mycobacteriophage RyDEP vs B. cereus MSX-D12 Type I Thoeris",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "RyDEP enabled phage evasion of Type I Thoeris in plaque assays; catalytic mutant lost the phenotype",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Small-molecule ThsA inhibitors restore phage replication by preventing signal-activated filamentation",
+   "source": "10.64898/2026.04.28.721336",
+   "read_in_full": "yes (PMC; preprint, not peer reviewed)",
+   "organism": "B. cereus MSX-D12 Type I Thoeris in B. subtilis RM125, SPO1",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "CB-1, CB-6 and NCI-2 restored SPO1 plaquing ~10^4-fold, to the level seen on non-defended hosts",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Designed protein binders of ThsA overcome Type I Thoeris, restoring plating efficiency toward the undefended control",
+   "source": "10.1038/s41467-026-74301-8",
+   "read_in_full": "yes (PMC full text, re-opened 14 Dec 2026)",
+   "organism": "B. subtilis Type I Thoeris, phage SBSphiJ",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "Thoeris reduces SBSphiJ plating efficiency by 5 orders of magnitude; 2 of 5 designed binders abolished defence, restoring plating to ~control",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1 only vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1 only vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR2 only vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR2 only vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1+TIR2 vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1+TIR2 vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: thsB1+thsB2 without thsA gives no defence and no NAD depletion",
+   "source": "10.1038/s41564-025-02150-0",
+   "read_in_full": "yes (PMC)",
+   "organism": "S. aureus 08BA02176 Sau-Thoeris in RN4220",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected; no NAD(H) depletion",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "COMBINATORIAL SENSOR: in Sau-Thoeris neither ThsB paralog alone supports defence (ThsB2 disabled)",
+   "source": "10.1038/s41564-025-02150-0",
+   "read_in_full": "yes (PMC)",
+   "organism": "S. aureus 08BA02176 Sau-Thoeris, ThsB2 E81Q / F6A",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "NOT protected - immunity to Phi80alpha-vir disrupted",
+   "verdict": "MISMATCH"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Thoeris-carrying cells deplete NAD+ after phage infection",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, phage SPO1",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "NAD+ completely depleted by 60 min post-infection (MOI 5); culture collapse at 70-80 min",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Cells LACKING Thoeris do not deplete NAD+ on infection",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. subtilis BEST7003 without Thoeris, phage SPO1",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "no NAD+ depletion; phage lyses the culture (~120 min)",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Uninfected Thoeris-carrying cells do not deplete NAD+",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, uninfected",
+   "predicted": "no_infection_or_stalled (NAD L0_sufficient)",
+   "observed": "no NAD+ depletion",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "ThsA NADase catalytic mutant abolishes BOTH defence and NAD+ depletion",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. cereus MSX-D12 ThsA N112A in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "defence abolished and NAD+ depletion abrogated",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "ThsA filament assembly is REQUIRED for NADase activity and for defence",
+   "source": "10.1038/s41586-024-07092-x",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 ThsA helical-interface mutants, B. subtilis",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "interface mutants impaired oligomerisation and NADase activation and abolished defence in cells",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Sponge proteins that sequester the signal inhibit Type I Thoeris",
+   "source": "10.1038/s41586-022-05375-9",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "signal absent from lysates when sponge co-expressed; Thoeris defence overcome",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Phage proteins binding the ThsB sensor block signal production and defeat defence",
+   "source": "10.1016/j.cell.2024.12.035",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 Thoeris in B. subtilis BEST7003, SBSphiJ",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "tad3 knocked into SBSphiJ made the phage fully resistant to Thoeris",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Signal-cleaving glycosidase inactivates Type I Thoeris defence",
+   "source": "10.64898/2026.05.28.727677",
+   "read_in_full": "yes (PMC)",
+   "organism": "mycobacteriophage RyDEP vs B. cereus MSX-D12 Type I Thoeris",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "RyDEP enabled phage evasion of Type I Thoeris in plaque assays; catalytic mutant lost the phenotype",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Small-molecule ThsA inhibitors restore phage replication by preventing signal-activated filamentation",
+   "source": "10.64898/2026.04.28.721336",
+   "read_in_full": "yes (PMC; preprint, not peer reviewed)",
+   "organism": "B. cereus MSX-D12 Type I Thoeris in B. subtilis RM125, SPO1",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "CB-1, CB-6 and NCI-2 restored SPO1 plaquing ~10^4-fold, to the level seen on non-defended hosts",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Designed protein binders of ThsA overcome Type I Thoeris, restoring plating efficiency toward the undefended control",
+   "source": "10.1038/s41467-026-74301-8",
+   "read_in_full": "yes (PMC full text, re-opened 14 Dec 2026)",
+   "organism": "B. subtilis Type I Thoeris, phage SBSphiJ",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "Thoeris reduces SBSphiJ plating efficiency by 5 orders of magnitude; 2 of 5 designed binders abolished defence, restoring plating to ~control",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1 only vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "protected",
+   "verdict": "MISMATCH"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1 only vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR2 only vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR2 only vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "protected",
+   "verdict": "MISMATCH"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1+TIR2 vs phage recognised by TIR1",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "abort_succeeds (NAD L3_past_no_return)",
+   "observed": "protected",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: ThsA+TIR1+TIR2 vs phage recognised by TIR2",
+   "source": "10.1101/2021.01.06.425286",
+   "read_in_full": "yes (bioRxiv preprint; Nature version not read)",
+   "organism": "B. dafuensis FJAT-25496 two-TIR Thoeris locus in B. subtilis BEST7003",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "protected",
+   "verdict": "MISMATCH"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: thsB1+thsB2 without thsA gives no defence and no NAD depletion",
+   "source": "10.1038/s41564-025-02150-0",
+   "read_in_full": "yes (PMC)",
+   "organism": "S. aureus 08BA02176 Sau-Thoeris in RN4220",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected; no NAD(H) depletion",
+   "verdict": "match"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "COMBINATORIAL SENSOR: in Sau-Thoeris neither ThsB paralog alone supports defence (ThsB2 disabled)",
+   "source": "10.1038/s41564-025-02150-0",
+   "read_in_full": "yes (PMC)",
+   "organism": "S. aureus 08BA02176 Sau-Thoeris, ThsB2 E81Q / F6A",
+   "predicted": "phage_replicates (NAD L0_sufficient)",
+   "observed": "NOT protected - immunity to Phi80alpha-vir disrupted",
+   "verdict": "match"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "ThsA activation is switch-like / highly cooperative in the signal concentration (~100-fold activity rise over one order of magnitude of gcADPR)",
+   "source": "10.1038/s41586-024-07092-x",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 ThsA, in vitro",
+   "predicted": "",
+   "observed": "switch-like, highly cooperative response",
+   "verdict": "untestable"
+  },
+  {
+   "architecture": "parallel_OR",
+   "observation": "Signal-cleaving glycosidase additionally REGENERATES NAD+ after the effector has fired",
+   "source": "10.64898/2026.05.28.727677",
+   "read_in_full": "yes (PMC)",
+   "organism": "in vitro, purified salvage enzymes",
+   "predicted": "",
+   "observed": "ADP-ribose converted to NAD+ IN VITRO only; no cellular NAD+ measurement, no post-effector test",
+   "verdict": "untestable"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "ThsA activation is switch-like / highly cooperative in the signal concentration (~100-fold activity rise over one order of magnitude of gcADPR)",
+   "source": "10.1038/s41586-024-07092-x",
+   "read_in_full": "yes (author-hosted PDF)",
+   "organism": "B. cereus MSX-D12 ThsA, in vitro",
+   "predicted": "",
+   "observed": "switch-like, highly cooperative response",
+   "verdict": "untestable"
+  },
+  {
+   "architecture": "hierarchical_AND",
+   "observation": "Signal-cleaving glycosidase additionally REGENERATES NAD+ after the effector has fired",
+   "source": "10.64898/2026.05.28.727677",
+   "read_in_full": "yes (PMC)",
+   "organism": "in vitro, purified salvage enzymes",
+   "predicted": "",
+   "observed": "ADP-ribose converted to NAD+ IN VITRO only; no cellular NAD+ measurement, no post-effector test",
+   "verdict": "untestable"
+  }
+ ],
+ "sources": {
+  "10.1101/2021.01.06.425286": {
+   "cite": "Ofir G, Herbst E, Baroz M, Cohen D, Millman A, Doron S, Tal N, Malheiro DBA, Malitsky S, Amitai G, Sorek R. Antiviral activity of bacterial TIR domains via immune signalling molecules. Nature 600(7887):116–120 (2021).",
+   "preprint": true,
+   "year": 2021
+  },
+  "10.1038/s41586-024-07092-x": {
+   "cite": "Tamulaitiene G, Sabonis D, Sasnauskas G, Ruksenaite A, Silanskas A, Avraham C, Ofir G, Sorek R, Zaremba M, Siksnys V. Activation of Thoeris antiviral system via SIR2 effector filament assembly. Nature (2024).",
+   "preprint": false,
+   "year": 2024
+  },
+  "10.1038/s41564-025-02150-0": {
+   "cite": "Roberts CG, Fishman CB, Zhang Z, Banh DV, Patel DJ, Marraffini LA. Bacterial TIR-based immune systems sense phage capsids to initiate defense. Nature Microbiology (2025).",
+   "preprint": false,
+   "year": 2025
+  },
+  "10.1038/s41586-022-05375-9": {
+   "cite": "Leavitt A, Yirmiya E, Amitai G, Lu A, Garb J, Herbst E, Morehouse BR, Hobbs SJ, Antine SP, Sun ZJ, Kranzusch PJ, Sorek R. Viruses inhibit TIR gcADPR signalling to overcome bacterial defence. Nature (2022).",
+   "preprint": false,
+   "year": 2022
+  },
+  "10.1016/j.cell.2024.12.035": {
+   "cite": "Yirmiya E, Hobbs SJ, Leavitt A, Osterman I, Avraham C, Hochhauser D, Madhala B, Skovorodka M, Tan JMJ, Toyoda HC, Chebotar I, Itkin M, Malitsky S, Amitai G, Kranzusch PJ, Sorek R. Structure-guided discovery of viral proteins that inhibit host immunity. Cell 188 (2025).",
+   "preprint": false,
+   "year": 2025
+  },
+  "10.1101/2023.05.01.538930": {
+   "cite": "Phages overcome bacterial immunity via diverse anti-defense proteins. bioRxiv (2023).",
+   "preprint": true,
+   "year": 2023
+  },
+  "10.64898/2026.05.28.727677": {
+   "cite": "López Rivera M, Chang RB, Lewis CM, Hadary R, Kovalski JM, Freeman KG, Sun ZYJ, Sorek R, Hatfull GF, Kranzusch PJ. Phage RyR-domain proteins degrade ADPR-based immune signals and fuel NAD+ synthesis. bioRxiv (2026).",
+   "preprint": true,
+   "year": 2026
+  },
+  "10.64898/2026.03.01.708072": {
+   "cite": "Mishra BP, Masic V, Mosaiab T, Belani H, Conroy T, Brillault L, Swarbrick CMD, Zang Z, Kobe B, Shi Y, von Itzstein M, Gerdt JP, Ve T. Filament formation is a conserved mechanism of Thoeris SIR2 effector activation. bioRxiv (2026).",
+   "preprint": true,
+   "year": 2026
+  },
+  "10.64898/2026.04.28.721336": {
+   "cite": "Zhang C, Sabonis D, Cai Y, Zang Z, Tamulaitiene G, Gerdt JP. Chemical suppression of a bacterial immune system revives repressed phages. bioRxiv (2026).",
+   "preprint": true,
+   "year": 2026
+  },
+  "10.1038/s41467-026-74301-8": {
+   "cite": "Garb J, Adams DW, Yardeni EH, Blokesch M, Sorek R. Synthetically designed anti-defense proteins overcome barriers to bacterial transformation and phage infection. Nature Communications 17(1):7372 (2026).",
+   "preprint": false,
+   "year": 2026
+  },
+  "10.64898/2026.01.22.701046": {
+   "cite": "Englert F, Dmytrenko O, Beisel C. A type II Thoeris anti-phage defense enacts growth arrest independent of NAD depletion. bioRxiv (2026).",
+   "preprint": true,
+   "year": 2026
+  },
+  "10.3390/biology12030376": {
+   "cite": "Szegvári G, Dora D, Lohinai Z. Effective Reversal of Macrophage Polarization by Inhibitory Combinations Predicted by a Boolean Protein–Protein Interaction Model. Biology 12(3):376 (2023).",
+   "preprint": false,
+   "year": 2023
+  }
+ }
+}

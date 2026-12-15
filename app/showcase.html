@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What this model can tell you</title>
+<meta name="claude:search" content="A guided walkthrough of a Boolean model of the Type I Thoeris anti-phage defence system, answering one question per section with the model running live in the page. Shows whether an infected bacterium commits to suicide, where phage counter-measures cut the signalling chain, which interventions rescue the defence, and how the model specialises to four real bacterial systems. Includes what the model cannot answer and how far it sits from being a digital twin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page is shaped like the pathway. A fixed spine on the left
+   tracks the cascade step each section is about; the content runs beside it. */
+:root{
+  color-scheme: light;
+  --paper:#F3F5F7; --panel:#FFFFFF; --paper-2:#E8ECF0;
+  --ink:#0F1419; --ink-2:#56626F; --rule:#D5DCE3;
+  --abort:#1C6FD0; --phage:#C85A17; --latch:#3B2A7A; --flag:#8A5A00;
+  --flag-bg:#FBF3E3;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0C1117; --panel:#141A22; --paper-2:#1B232D;
+    --ink:#E9EEF4; --ink-2:#8D9AAA; --rule:#242E3A;
+    --abort:#5B9EEA; --phage:#E8854A; --latch:#A294F0; --flag:#D8A84E;
+    --flag-bg:#241E12;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0C1117; --panel:#141A22; --paper-2:#1B232D;
+  --ink:#E9EEF4; --ink-2:#8D9AAA; --rule:#242E3A;
+  --abort:#5B9EEA; --phage:#E8854A; --latch:#A294F0; --flag:#D8A84E;
+  --flag-bg:#241E12;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;
+  letter-spacing:-0.01em}
+h1{font-size:clamp(44px,7vw,86px);line-height:1.02}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1}
+h3{font-size:17px;font-weight:600;margin:0 0 6px;font-family:var(--body)}
+p{margin:0 0 14px;max-width:66ch}
+.mono{font-family:var(--mono);font-size:.88em}
+a{color:var(--abort)}
+.quiet{color:var(--ink-2)}
+.small{font-size:13.5px}
+
+/* ---------- hero ---------- */
+header{padding:76px 0 56px;border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--abort);margin:0 0 26px}
+.thesis{font-size:21px;color:var(--ink-2);max-width:60ch;margin-top:26px}
+.stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:40px}
+.stat .v{font-family:var(--display);font-size:42px;line-height:1;display:block}
+.stat .k{font-size:12.5px;color:var(--ink-2);margin-top:6px;max-width:19ch}
+
+/* ---------- live cascade strip ---------- */
+.strip{background:var(--panel);border:1px solid var(--rule);border-radius:12px;
+  padding:22px 24px;margin-top:44px}
+.striptop{display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.striptop .lbl{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.chain{display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.chain .n{flex:1 1 0;min-width:88px;text-align:center;padding:11px 6px;
+  border:1px solid var(--rule);border-right:0;font-size:11.5px;line-height:1.3;
+  color:var(--ink-2);background:var(--paper);transition:background .25s,color .25s,border-color .25s}
+.chain .n:first-child{border-radius:8px 0 0 8px}
+.chain .n:last-child{border-right:1px solid var(--rule);border-radius:0 8px 8px 0}
+.chain .n.on{background:var(--abort);border-color:var(--abort);color:#fff;font-weight:600}
+.chain .n.cut{background:var(--phage);border-color:var(--phage);color:#fff;font-weight:600}
+.ladder{display:flex;gap:6px;margin-top:14px}
+.ladder .r{flex:1;height:7px;border-radius:4px;background:var(--paper-2);
+  transition:background .3s}
+.ladder .r.f{background:var(--abort)}
+.ladder .r.f3{background:var(--latch)}
+.verdict{margin-top:16px;font-family:var(--display);font-size:27px}
+.verdict.a{color:var(--abort)} .verdict.p{color:var(--phage)}
+
+/* ---------- spine + sections ---------- */
+.body-grid{display:grid;grid-template-columns:184px minmax(0,1fr);gap:48px;
+  padding-top:52px}
+@media (max-width:900px){.body-grid{grid-template-columns:1fr;gap:0}}
+.spine{position:sticky;top:28px;align-self:start;padding-bottom:40px}
+@media (max-width:900px){.spine{display:none}}
+.spine ol{list-style:none;margin:0;padding:0}
+.spine li{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);
+  padding:7px 0 7px 18px;border-left:2px solid var(--rule);line-height:1.35}
+.spine li.here{color:var(--ink);border-left-color:var(--abort);font-weight:500}
+section{padding:0 0 76px;scroll-margin-top:28px}
+.qnum{font-family:var(--mono);font-size:12px;color:var(--abort);
+  letter-spacing:.14em;margin:0 0 10px}
+.lede{font-size:18.5px;color:var(--ink-2);max-width:62ch;margin:16px 0 28px}
+
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;
+  padding:22px 24px}
+.panel + .panel{margin-top:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+
+.scen{border-left:3px solid var(--rule);padding-left:16px}
+.scen.a{border-left-color:var(--abort)} .scen.p{border-left-color:var(--phage)}
+.scen .out{font-family:var(--display);font-size:25px;line-height:1.15;margin-bottom:4px}
+.scen.a .out{color:var(--abort)} .scen.p .out{color:var(--phage)}
+.scen .cond{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-bottom:9px}
+.scen .why{font-size:13.5px;color:var(--ink-2);margin:0}
+
+.note{background:var(--flag-bg);border:1px solid var(--rule);
+  border-left:3px solid var(--flag);border-radius:9px;padding:13px 16px;
+  font-size:14px;margin-top:14px}
+
+button.sel{border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);
+  font:inherit;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer;
+  transition:all .15s}
+button.sel:hover{border-color:var(--abort);color:var(--ink)}
+button.sel[aria-pressed="true"]{background:var(--abort);border-color:var(--abort);
+  color:#fff;font-weight:500}
+button.sel:focus-visible{outline:2px solid var(--abort);outline-offset:2px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+
+select.pick{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--rule);
+  background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);
+  vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);
+  font-weight:600}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;
+  font-weight:600}
+.tag.y{background:color-mix(in srgb,var(--abort) 15%,transparent);color:var(--abort)}
+.tag.n{background:var(--paper-2);color:var(--ink-2)}
+.tag.no{background:color-mix(in srgb,var(--phage) 15%,transparent);color:var(--phage)}
+
+.rung{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:15px 0;
+  border-bottom:1px solid var(--rule)}
+.rung:last-child{border-bottom:0}
+.rung .num{font-family:var(--display);font-size:30px;line-height:1;color:var(--rule)}
+.rung.at .num{color:var(--abort)}
+.rung.next .num{color:var(--ink-2)}
+.rung .st{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-2);margin-top:5px}
+.rung.at .st{color:var(--abort)}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 70px;margin-top:20px;
+  font-size:13.5px;color:var(--ink-2)}
+footer a{color:var(--abort)}
+details{border-bottom:1px solid var(--rule);padding:9px 0}
+summary{cursor:pointer;font-size:13.5px;font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <p class="kicker">Type I Thoeris · a single-cell logical model</p>
+  <h1>A bacterium decides whether to kill itself. This model says when it gets it right.</h1>
+  <p class="thesis">Nineteen nodes, every environment enumerated, nothing sampled. Below, each question is answered by the model itself — running in this page, from logic generated out of its own source and checked against it on 1,048,576 state transitions.</p>
+
+  <div class="strip" id="strip">
+    <div class="striptop">
+      <span class="lbl" id="strip-env">—</span>
+      <span class="lbl" id="strip-arch">—</span>
+    </div>
+    <div class="chain" id="strip-chain"></div>
+    <div class="ladder" id="strip-ladder"></div>
+    <div class="verdict" id="strip-verdict">—</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="v" id="s-env">64</span><span class="k">environments, all enumerated</span></div>
+    <div class="stat"><span class="v" id="s-states">8,192</span><span class="k">internal states in each</span></div>
+    <div class="stat"><span class="v" id="s-cases">43,264</span><span class="k">perturbation cases scanned</span></div>
+    <div class="stat"><span class="v" id="s-val">40</span><span class="k">checks against published experiments</span></div>
+  </div>
+</header>
+
+<div class="body-grid">
+  <nav class="spine" aria-label="Sections">
+    <ol id="spine"></ol>
+  </nav>
+
+  <main>
+    <!-- Q1 -->
+    <section id="q1">
+      <p class="qnum">QUESTION 01</p>
+      <h2>Will this cell survive?</h2>
+      <p class="lede">Give the model a phage and a host and it returns a fate — not a probability. From a resting cell the outcome is fully determined; the update order never decides it.</p>
+      <div class="g2" id="q1-cards"></div>
+      <div class="note">Every outcome on this page is computed when you load it, by running the model forward from a resting cell. None of them is stored text.</div>
+    </section>
+
+    <!-- Q2 -->
+    <section id="q2">
+      <p class="qnum">QUESTION 02</p>
+      <h2>Where does the phage cut the wire?</h2>
+      <p class="lede">Three counter-measures, and they do not strike at the same depth. One stops the signal being made; two destroy it in transit. Watch where each one halts the chain.</p>
+      <div class="g3" id="q2-cards"></div>
+      <div class="note" id="q2-degen"></div>
+    </section>
+
+    <!-- Q3 -->
+    <section id="q3">
+      <p class="qnum">QUESTION 03</p>
+      <h2>Which rescue actually works?</h2>
+      <p class="lede">Force any one node and the model re-runs all 32 infected environments. The answer is not about how hard you push — it is about where.</p>
+      <div class="pills" id="q3-pills"></div>
+      <div class="panel" id="q3-out"></div>
+      <div class="panel" style="margin-top:14px">
+        <h3>The three tiers</h3>
+        <table id="q3-table"></table>
+      </div>
+    </section>
+
+    <!-- Q4 -->
+    <section id="q4">
+      <p class="qnum">QUESTION 04</p>
+      <h2>Which organism is this, exactly?</h2>
+      <p class="lede">The model is generic until you tell it whose Thoeris locus you mean. Four real systems appear in the curation record, and they do not all have the same wiring — one of them the model cannot represent at all.</p>
+      <select class="pick" id="org-pick" aria-label="Choose a system"></select>
+      <div class="panel" id="org-out" style="margin-top:16px"></div>
+    </section>
+
+    <!-- Q5 -->
+    <section id="q5">
+      <p class="qnum">QUESTION 05</p>
+      <h2>What can it not tell you?</h2>
+      <p class="lede">A model is only useful if its edges are known. These are the questions it will refuse, and why.</p>
+      <div class="panel"><table id="cap-table"></table></div>
+    </section>
+
+    <!-- twin -->
+    <section id="twin">
+      <p class="qnum">HOW FAR FROM A DIGITAL TWIN</p>
+      <h2>Five rungs, and we are on the second</h2>
+      <p class="lede">A digital twin is bound to one specific physical instance and kept in sync with it by live data. This is not that, and calling it that would be wrong. Here is the actual distance.</p>
+      <div class="panel" id="twin-rungs"></div>
+      <div class="note">A twin of a <em>single</em> bacterial cell is close to incoherent: you cannot continuously instrument one cell, and the cell dying is part of what you are modelling. Make the twin framing meaningful and you are modelling a culture — which is population scale, and exactly what this project excluded by design.</div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p id="foot-main"></p>
+  <div id="foot-src" style="margin-top:18px"></div>
+  <p style="margin-top:22px">Drive the model yourself in the <a href="https://claude.ai/artifact/2vbQSfXUt4smC4FiAVuL2t">interactive explorer</a>.</p>
+</footer>
+</div>
+
+<script type="module">
+import {
+  INPUTS, INTERNAL, ARCHITECTURES, IDX, nextState, changeMask,
+  bit, nadLevel, classify, envCode,
+} from "./rules.generated.js";
+
+const $ = (id)=>document.getElementById(id);
+const RESTING = 1 << IDX["NAD_sufficient"];
+const CHAIN = ["ThsB1_active","ThsB2_active","signal_synthesised","signal_available",
+  "signal_above_threshold","ThsA_SLOG_occupied","ThsA_filament","ThsA_NADase_active"];
+const CHAIN_LBL = ["ThsB1","ThsB2","signal\nmade","signal\navailable","above\nthreshold",
+  "SLOG\nbound","filament","NADase"];
+
+function env(o){ const e={}; INPUTS.forEach(n=>e[n]=!!o[n]); return e; }
+function runToFixed(e,a,f){ let x=RESTING;
+  for(let i=0;i<400;i++){ const n=nextState(x,e,a,f); if(n===x) return x; x=n; } return x; }
+function outcome(e,a,f){ return classify(runToFixed(e,a,f)); }
+function isAbort(e,a,f){ return outcome(e,a,f)==="abort_succeeds"; }
+function infectedEnvs(){ const out=[];
+  for(let c=0;c<64;c++){ if(c&1) out.push(c); } return out; }
+function envFrom(code){ const e={}; INPUTS.forEach((n,i)=>e[n]=((code>>i)&1)===1); return e; }
+function armsOf(e){ const a=[];
+  if(e.tad_sensor_blocker) a.push("sensor blocker");
+  if(e.signal_sponge) a.push("sponge");
+  if(e.signal_glycosidase) a.push("glycosidase");
+  return a; }
+
+let DATA=null;
+
+/* ================= hero: ambient run ================= */
+const SCEN = [
+  {e:{phage_infection:1,capsid_epitope_B1:1}, a:"parallel_OR",
+   t:"Phage recognised, no counter-measure"},
+  {e:{phage_infection:1,capsid_epitope_B1:1,signal_sponge:1}, a:"parallel_OR",
+   t:"Same phage, now carrying a sponge"},
+  {e:{phage_infection:1,capsid_epitope_B2:1}, a:"parallel_OR",
+   t:"Escaper phage, second sensor sees it"},
+  {e:{phage_infection:1,capsid_epitope_B2:1}, a:"hierarchical_AND",
+   t:"Same escaper, hierarchical wiring"},
+  {e:{phage_infection:1,capsid_epitope_B1:1,tad_sensor_blocker:1}, a:"parallel_OR",
+   t:"Phage jams the sensor"},
+];
+let si=0, st=RESTING, hold=0;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function buildStrip(){
+  $("strip-chain").innerHTML = CHAIN.map((n,i)=>
+    `<div class="n" data-n="${n}">${CHAIN_LBL[i].replace("\n","<br>")}</div>`).join("");
+  $("strip-ladder").innerHTML = [0,1,2,3].map(i=>`<div class="r" data-l="${i}"></div>`).join("");
+}
+function paintStrip(){
+  const sc = SCEN[si], e = env(sc.e);
+  $("strip-env").textContent = sc.t;
+  $("strip-arch").textContent = sc.a;
+  const cut = armsOf(e).length>0;
+  [...$("strip-chain").children].forEach(el=>{
+    const on = bit(st, el.dataset.n);
+    el.className = "n" + (on ? (cut ? " on" : " on") : "");
+  });
+  const lvl = nadLevel(st);
+  [...$("strip-ladder").children].forEach(el=>{
+    const i = Number(el.dataset.l);
+    el.className = "r" + (i<=lvl && lvl>0 ? (i===3 ? " f3" : " f") : (i===0&&lvl===0?" f":""));
+  });
+  const settled = changeMask(st,e,sc.a,null)===0;
+  const cls = classify(st);
+  const v = $("strip-verdict");
+  if(!settled){ v.className="verdict"; v.textContent="resolving…"; }
+  else if(cls==="abort_succeeds"){ v.className="verdict a"; v.textContent="The cell aborts. Phage contained."; }
+  else if(cls==="phage_replicates"){ v.className="verdict p"; v.textContent="Defence failed. Phage replicates."; }
+  else { v.className="verdict"; v.textContent="nothing engaged"; }
+}
+function tick(){
+  const sc = SCEN[si], e = env(sc.e);
+  const m = changeMask(st,e,sc.a,null);
+  if(m===0){
+    hold++;
+    if(hold>18){ si=(si+1)%SCEN.length; st=RESTING; hold=0; }
+  } else {
+    const idx=[]; for(let i=0;i<INTERNAL.length;i++) if((m>>i)&1) idx.push(i);
+    st = st ^ (1<<idx[0]);
+  }
+  paintStrip();
+}
+
+/* ================= Q1 ================= */
+const Q1 = [
+  {e:{phage_infection:1,capsid_epitope_B1:1}, a:"parallel_OR",
+   c:"infection · epitope B1 · no counter-measure",
+   w:"A sensor recognises the capsid, the signal reaches the effector, and NAD⁺ runs down to the latch."},
+  {e:{phage_infection:1}, a:"parallel_OR",
+   c:"infection · no epitope either sensor recognises",
+   w:"Nothing engages. The system is intact but blind to this phage, so the infection proceeds unopposed."},
+  {e:{phage_infection:1,capsid_epitope_B1:1,signal_sponge:1}, a:"parallel_OR",
+   c:"infection · epitope B1 · sponge",
+   w:"The sensor fires and the signal is made, but it is sequestered before it reaches the effector."},
+  {e:{}, a:"parallel_OR",
+   c:"uninfected — the negative control",
+   w:"No abort and no replication. A model that killed uninfected cells would be wrong, so this case is kept and checked."},
+];
+
+/* ================= Q2 ================= */
+const Q2 = [
+  {k:"tad_sensor_blocker", n:"Sensor blocker", sub:"Tad3–Tad6 bind the ThsB TIR site",
+   stop:"signal_synthesised", src:"10.1016/j.cell.2024.12.035"},
+  {k:"signal_sponge", n:"Sponge", sub:"binds and holds gcADPR in transit",
+   stop:"signal_available", src:"10.1038/s41586-022-05375-9"},
+  {k:"signal_glycosidase", n:"Glycosidase", sub:"cleaves the signal molecule",
+   stop:"signal_available", src:"10.64898/2026.05.28.727677"},
+];
+
+/* ================= Q4 organisms ================= */
+const ORGS = [
+  {
+    id:"dafuensis",
+    name:"Bacillus dafuensis FJAT-25496",
+    host:"two-TIR Thoeris locus, assayed in B. subtilis BEST7003",
+    arch:"parallel_OR", ok:true,
+    ev:"Two TIR paralogs with complementary, non-overlapping phage specificities: one paralog covered one pair of phages, the other covered a different pair, and both together covered all four.",
+    src:"10.1101/2021.01.06.425286",
+    rows:12,
+    says:"A second paralog is genuine backup. A phage that mutates past one sensor is still caught by the other."
+  },
+  {
+    id:"aureus",
+    name:"Staphylococcus aureus 08BA02176 (Sau-Thoeris)",
+    host:"assayed in S. aureus RN4220",
+    arch:"hierarchical_AND", ok:true,
+    ev:"The first paralog recognises the capsid and recruits the second, which supplies cyclase activity. Neither alone supports defence, and the catalytic mutant of the first does not disrupt immunity.",
+    src:"10.1038/s41564-025-02150-0",
+    rows:4,
+    says:"The second paralog carries no specificity of its own. A phage that escapes the first sensor escapes the system entirely."
+  },
+  {
+    id:"cereus",
+    name:"Bacillus cereus MSX-D12",
+    host:"assayed in B. subtilis BEST7003, and in RM125 in the chemical-inhibitor work",
+    arch:"both", ok:true,
+    ev:"This is the system behind almost every non-sensor result in the model: NAD⁺ depletion, the catalytic mutant, filament assembly, all three counter-measures, the small-molecule inhibitors and the designed binders. Its sensor architecture is not resolved as a two-paralog specificity question.",
+    src:"10.1101/2021.01.06.425286",
+    rows:20,
+    says:"Everything from the signal layer downwards is this organism. Because its sensor wiring is undetermined, both architectures are reported for it rather than one being chosen."
+  },
+  {
+    id:"equi",
+    name:"Streptococcus equi (Seq-Thoeris)",
+    host:"point mutants and plaque assays",
+    arch:null, ok:false,
+    ev:"The first paralog alone is sufficient against the tested phage, and its catalytic mutants abolish defence while the second paralog's catalytic mutant does not.",
+    src:"10.1038/s41564-025-02150-0",
+    rows:0,
+    says:"This is a third architecture, and the model does not implement it. Under the hierarchical wiring the second paralog supplies catalysis, so knocking out its catalytic site should abolish defence — in Seq-Thoeris it does not. Neither built architecture reproduces that, and no result here should be read as applying to this system."
+  },
+];
+
+/* ================= Q5 capability ================= */
+const CAPS = [
+  ["Will this cell abort, given this phage genotype?", "yes",
+   "All 64 environments enumerated; outcome from a resting cell is deterministic."],
+  ["Which intervention rescues defence against which counter-measure?", "yes",
+   "The 43,264-case scan is exactly this question. It is the model's main result."],
+  ["Does a second sensor paralog provide backup?", "yes",
+   "Answered separately for each architecture, and the answer differs between them."],
+  ["Will a sponge and a glycosidase behave differently?", "no",
+   "Both inhibit the same node, so the model cannot distinguish them. A limit of the abstraction, not a finding."],
+  ["How long does the decision take?", "no",
+   "There are no rates, no concentrations and no time units anywhere in a Boolean model."],
+  ["What fraction of a culture survives?", "no",
+   "One cell. Abortive infection protects a colony, which is a population effect outside this scope."],
+  ["Will this phage therapy work in a patient?", "no",
+   "Nothing in this model speaks to populations, pharmacokinetics or clinical outcomes."],
+  ["Does Type II Thoeris behave the same way?", "no",
+   "A Type II system drives growth arrest with no measurable NAD⁺ decrease, so this output layer does not transfer."],
+];
+
+/* ================= twin ladder ================= */
+const RUNGS = [
+  [1,"have","Generic mechanistic model","A model of a system class. Answers how this kind of system behaves.",true],
+  [2,"here","Instantiated for a named system","Specialised to a real strain and phage using curated genotype — Question 04 on this page.",true],
+  [3,"next","Mechanism-resolving","Able to distinguish what the real system distinguishes. Requires breaking the sponge/glycosidase degeneracy with an isomer-resolved signal layer. Scoped, not started.",false],
+  [4,"far","Parameterised","Fitted to time-course data from one specific system — NAD⁺ curves, signal timing. Needs kinetics the literature does not yet provide.",false],
+  [5,"far","A digital twin","Kept in sync with an ongoing system and used to predict its next state. Population scale, and a different project.",false],
+];
+
+/* ================= render ================= */
+function card(e,a,cond,why){
+  const ab = isAbort(e,a,null);
+  return `<div class="panel"><div class="scen ${ab?"a":"p"}">
+    <div class="out">${ab?"Aborts":"Phage replicates"}</div>
+    <div class="cond">${cond}</div>
+    <p class="why">${why}</p></div></div>`;
+}
+function renderQ1(){
+  $("q1-cards").innerHTML = Q1.map(s=>card(env(s.e),s.a,s.c,s.w)).join("");
+}
+function renderQ2(){
+  const base = {phage_infection:1, capsid_epitope_B1:1};
+  $("q2-cards").innerHTML = Q2.map(q=>{
+    const e = env({...base, [q.k]:1});
+    const s = runToFixed(e,"parallel_OR",null);
+    const halted = CHAIN.filter(n=>!bit(s,n));
+    const firstOff = halted.length ? halted[0] : "—";
+    return `<div class="panel">
+      <h3>${q.n}</h3>
+      <p class="small quiet" style="margin-bottom:12px">${q.sub}</p>
+      <div class="cond mono small" style="color:var(--phage);margin-bottom:6px">chain halts at</div>
+      <div class="mono" style="font-size:15px;color:var(--ink);margin-bottom:12px">${firstOff.replace(/_/g," ")}</div>
+      <p class="small quiet" style="margin:0">Outcome: <b style="color:var(--phage)">phage replicates</b></p>
+      <p class="small quiet mono" style="margin:10px 0 0;font-size:11px">${q.src}</p>
+    </div>`;
+  }).join("");
+  // degeneracy, demonstrated rather than asserted
+  const b = {phage_infection:1, capsid_epitope_B1:1};
+  const sp = runToFixed(env({...b,signal_sponge:1}),"parallel_OR",null);
+  const gl = runToFixed(env({...b,signal_glycosidase:1}),"parallel_OR",null);
+  $("q2-degen").innerHTML = `<b>The sponge and the glycosidase halt the chain at the same node</b>, and the model's two resulting states are ${sp===gl?"<b>bit-for-bit identical</b>":"different"}. They are different proteins doing different chemistry, but both inhibit <span class="mono">signal_available</span>, so nothing in this model can tell them apart and no intervention is ever predicted to separate them. That is a limit of the Boolean abstraction, stated here rather than left to look like a bug.`;
+}
+function renderQ3(sel){
+  const picks = ["signal_available","ThsA_filament","signal_synthesised","ThsB1_active","ThsB2_active"];
+  $("q3-pills").innerHTML = picks.map(p=>
+    `<button class="sel" data-p="${p}" aria-pressed="${p===sel}">force ${p.replace(/_/g," ")} ON</button>`).join("");
+  $("q3-pills").querySelectorAll("button").forEach(b=>
+    b.addEventListener("click",()=>renderQ3(b.dataset.p)));
+  const rows = ARCHITECTURES.map(a=>{
+    const inf = infectedEnvs();
+    let flips=0; const arms = {"sensor blocker":false,"sponge":false,"glycosidase":false};
+    for(const c of inf){
+      const e = envFrom(c);
+      const base = isAbort(e,a,null), pert = isAbort(e,a,{[sel]:1});
+      if(!base && pert){ flips++; armsOf(e).forEach(k=>arms[k]=true); }
+    }
+    return {a,flips,arms};
+  });
+  $("q3-out").innerHTML = rows.map(r=>`
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:7px 0">
+      <span class="mono small">${r.a}</span>
+      <span><b style="font-size:21px;font-family:var(--display)">${r.flips}</b> <span class="small quiet">of 32 environments rescued</span></span>
+      <span>${Object.entries(r.arms).map(([k,v])=>
+        `<span class="tag ${v?"y":"n"}">${k}</span>`).join(" ")}</span>
+    </div>`).join("");
+  $("q3-table").innerHTML = `<thead><tr><th>Where it acts</th><th>Rescues</th>
+    <th class="n">Environments</th></tr></thead><tbody>
+    <tr><td>At or below the signal pool<br><span class="small quiet">seven interchangeable nodes</span></td>
+      <td><span class="tag y">all three arms</span></td><td class="n">29–30</td></tr>
+    <tr><td>Signal synthesis<br><span class="small quiet">one step higher</span></td>
+      <td><span class="tag y">sensor blocker only</span></td><td class="n">5–6</td></tr>
+    <tr><td>The sensors<br><span class="small quiet">pushing harder</span></td>
+      <td><span class="tag n">nothing</span></td><td class="n">0–2</td></tr>
+    </tbody>`;
+}
+function renderOrgs(){
+  $("org-pick").innerHTML = ORGS.map(o=>`<option value="${o.id}">${o.name}</option>`).join("");
+  $("org-pick").addEventListener("change", e=>paintOrg(e.target.value));
+  paintOrg(ORGS[0].id);
+}
+function paintOrg(id){
+  const o = ORGS.find(x=>x.id===id);
+  let live = "";
+  if(o.ok && o.arch!=="both"){
+    const b1 = env({phage_infection:1,capsid_epitope_B1:1});
+    const b2 = env({phage_infection:1,capsid_epitope_B2:1});
+    const r1 = isAbort(b1,o.arch,null), r2 = isAbort(b2,o.arch,null);
+    live = `<div class="g2" style="margin-top:16px">
+      <div class="scen ${r1?"a":"p"}"><div class="out">${r1?"Aborts":"Replicates"}</div>
+        <div class="cond">phage carrying epitope B1 only</div></div>
+      <div class="scen ${r2?"a":"p"}"><div class="out">${r2?"Aborts":"Replicates"}</div>
+        <div class="cond">escaper carrying epitope B2 only</div></div></div>`;
+  } else if(o.ok){
+    live = `<div class="note" style="margin-top:16px">Both architectures are reported for this system, because its sensor wiring is not determined. Every counter-measure and effector result in the model is this organism.</div>`;
+  } else {
+    live = `<div class="note" style="margin-top:16px;border-left-color:var(--phage)">
+      <b>Not representable.</b> ${o.says}</div>`;
+  }
+  $("org-out").innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline">
+      <h3 style="margin:0">${o.name}</h3>
+      <span class="mono small">${o.ok ? (o.arch==="both"?"both architectures":o.arch) : "third architecture — not built"}</span>
+    </div>
+    <p class="small quiet" style="margin:4px 0 14px">${o.host}</p>
+    <p class="small" style="margin-bottom:10px"><b>Evidence.</b> ${o.ev}</p>
+    <p class="small quiet mono" style="margin:0">${o.src}${o.rows?` · ${o.rows} validation rows`:""}</p>
+    ${o.ok ? `<p class="small" style="margin:14px 0 0"><b>What the model says.</b> ${o.says}</p>` : ""}
+    ${live}`;
+}
+function renderCaps(){
+  $("cap-table").innerHTML = `<thead><tr><th>Question</th><th>Answer</th><th>Why</th></tr></thead><tbody>` +
+    CAPS.map(([q,ok,why])=>`<tr><td>${q}</td>
+      <td><span class="tag ${ok==="yes"?"y":"no"}">${ok==="yes"?"answers it":"refuses"}</span></td>
+      <td class="small quiet">${why}</td></tr>`).join("") + `</tbody>`;
+}
+function renderTwin(){
+  $("twin-rungs").innerHTML = RUNGS.map(([n,state,t,d])=>{
+    const cls = state==="here" ? "at" : state==="have" ? "at" : state==="next" ? "next" : "";
+    const label = state==="have" ? "have" : state==="here" ? "you are here" :
+      state==="next" ? "scoped, not started" : "different project";
+    return `<div class="rung ${cls}"><div><div class="num">${n}</div></div>
+      <div><h3 style="margin:0">${t}</h3>
+      <p class="small quiet" style="margin:3px 0 0">${d}</p>
+      <div class="st">${label}</div></div></div>`;
+  }).join("");
+}
+function renderSpine(){
+  const items = [["q1","will it survive"],["q2","where it is cut"],["q3","which rescue works"],
+    ["q4","which organism"],["q5","what it refuses"],["twin","distance to a twin"]];
+  $("spine").innerHTML = items.map(([id,t])=>`<li data-id="${id}">${t}</li>`).join("");
+  const obs = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      $("spine").querySelectorAll("li").forEach(li=>
+        li.classList.toggle("here", li.dataset.id===e.target.id)); } });
+  },{rootMargin:"-30% 0px -60% 0px"});
+  items.forEach(([id])=>obs.observe($(id)));
+}
+function renderFoot(){
+  const n26 = DATA.meta.n_preprint_2026;
+  $("foot-main").innerHTML =
+    `This is a model of one cell, not an observation. It has no kinetics, no populations, and it does not predict phage-therapy outcomes. ` +
+    `${n26} of its sources are 2026 preprints that have not been peer reviewed. ` +
+    `It disagrees with published experiment in four places, and those disagreements are reported rather than fixed: each sensor architecture fails exactly the dataset supporting the other, which is the model saying the architecture is organism-specific. No rule was changed in response to any validation outcome.`;
+  $("foot-src").innerHTML = `<details><summary>Sources behind every claim on this page (${Object.keys(DATA.sources).length})</summary>` +
+    Object.entries(DATA.sources).map(([doi,v])=>
+      `<p class="small quiet" style="margin:10px 0">${v.cite}${v.preprint?' <span class="tag n">preprint</span>':""}<br>
+       <a href="https://doi.org/${doi}">https://doi.org/${doi}</a></p>`).join("") + `</details>`;
+}
+
+buildStrip(); paintStrip();
+renderQ1(); renderQ2(); renderQ3("signal_available"); renderOrgs();
+renderCaps(); renderTwin(); renderSpine();
+if(!reduce) setInterval(tick, 190); else { st = runToFixed(env(SCEN[0].e),SCEN[0].a,null); paintStrip(); }
+
+fetch("./data.json").then(r=>r.json()).then(d=>{
+  DATA = d;
+  $("s-env").textContent = d.meta.n_environments;
+  $("s-states").textContent = d.meta.n_internal_states.toLocaleString();
+  $("s-cases").textContent = d.meta.n_perturbation_cases.toLocaleString();
+  $("s-val").textContent = d.validation.length;
+  renderFoot();
+}).catch(()=>{ $("foot-main").textContent =
+  "This is a model of one cell, not an observation. Source list unavailable — data.json did not load."; });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Pinned to the versions these results were produced with.
+# Nothing outside this list is required; there is no GINsim / MaBoSS /
+# CellNOpt / pyboolnet dependency and the model does not fall back to one.
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+networkx==3.7

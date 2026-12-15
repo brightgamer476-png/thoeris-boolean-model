@@ -1,0 +1,14 @@
+# Check every text file out with LF endings on every platform.
+#
+# This is not cosmetic. The pipeline writes all CSV and SBML output with
+# explicit "\n" so that a rerun reproduces the shipped bytes exactly, on any
+# operating system. Git's autocrlf would hand a Windows clone CRLF working
+# copies, a rerun would then write LF, and every result file would appear to
+# differ - which is precisely the bug this project already found and fixed.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.png binary
+*.pdf binary
+*.jpg binary
+*.ico binary
