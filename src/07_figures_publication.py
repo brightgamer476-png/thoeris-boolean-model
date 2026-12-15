@@ -91,7 +91,12 @@ INPUTS = ["phage_infection", "capsid_epitope_B1", "capsid_epitope_B2",
 def save(fig, name):
     for ext in ("pdf", "png"):
         p = os.path.join(FIGDIR, f"{name}.{ext}")
-        fig.savefig(p, dpi=300)
+        # Drop the embedded creation timestamp from the PDF. Without this every
+        # rebuild writes a different byte stream for identical artwork, so all
+        # four figures show as modified on every run - the same false-change
+        # problem the line-ending fix solved for the CSVs.
+        meta = {"CreationDate": None} if ext == "pdf" else {}
+        fig.savefig(p, dpi=300, metadata=meta)
     plt.close(fig)
     print(f"  wrote {name}.pdf / .png")
 

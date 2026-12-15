@@ -1,5 +1,9 @@
 # Type I Thoeris — single-cell Boolean model
 
+**Repository:** <https://github.com/brightgamer476-png/thoeris-boolean-model>
+· **Showcase:** <https://claude.ai/artifact/5ZvDGKFvSBGUVnhsPDhxmJ>
+· **Explorer:** <https://claude.ai/artifact/2vbQSfXUt4smC4FiAVuL2t>
+
 A logical (Boolean) model of the single-cell decision made by the **Type I
 Thoeris** anti-phage defence system: whether an infected cell commits to
 abortive infection through NAD⁺ depletion, or fails and lets the phage

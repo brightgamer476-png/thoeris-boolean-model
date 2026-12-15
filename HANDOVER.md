@@ -7,6 +7,8 @@ end of Phase 3 to four finished outputs.
 
 ## 1. What exists now
 
+**Repository:** <https://github.com/brightgamer476-png/thoeris-boolean-model> (public)
+
 | Deliverable | Where | State |
 |---|---|---|
 | Course deliverable | the repository as a whole | Submittable |
